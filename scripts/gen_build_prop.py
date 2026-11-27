@@ -299,7 +299,7 @@ def write_properties_from_variable(name, props, build_broken_dup_sysprop):
     props = processed_props
 
   for line in props:
-    print(line)
+    print(line.replace("__GAZAOS_SPACE__", " "))
 
 def append_additional_system_props(args):
   props = []
