@@ -49,6 +49,9 @@ if [ ! -r "${jardir}/${jarfile}" ]; then
 fi
 
 declare -a javaOpts=()
+if [ -n "${TMPDIR}" ]; then
+    javaOpts+=("-Djava.io.tmpdir=${TMPDIR}")
+fi
 while expr "x$1" : 'x-J' >/dev/null; do
     opt=`expr "$1" : '-J-\{0,1\}\(.*\)'`
     javaOpts+=("-${opt}")
